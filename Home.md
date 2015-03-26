@@ -11,15 +11,12 @@
 Формат данных на вход для отправки сообщения всем
 
     {
-       "status":0,
+       "action" : "public_message",
        "message":"hello there"
     }
 
-status - определяет тип сообщения
+action - определяет тип действия
 
-0 : Общее сообщение 
-
-1 : Приватное сообщение
 
 Ответ сервера
 
@@ -29,13 +26,13 @@ status - определяет тип сообщения
             "author":"author_name",
             "message":"message text"
         },
-        "status":0
+        "action" : "public_message"
     } 
 
 Отправка приватного сообщения
 
     {  
-       "status":1,
+       "action" : "private_message",
        "recevierName":"username",
        "message":"private message text"
     }
@@ -48,9 +45,28 @@ status - определяет тип сообщения
             "author":"author_name",
             "message":"message text"
         },
-        "status":0
+        "action" : "private_message"
     } 
 
+Запрос на поиск новой игры
 
+    {  
+       "action":"find_game"
+    }
+
+Ответ сервера (только после успешно найденной игры, до этого возможность поиска блокируется, должна быть заглушка на уровне фронтэнда)
+
+    {
+        "gameID":2,
+        "opponent_name":"blabla",
+        "action":"new_game"
+    }
+
+После окончания игры присылается такой ответ: 
+
+    {
+        "is_winner":true,
+        "action":"game_over"
+    }
 
 
