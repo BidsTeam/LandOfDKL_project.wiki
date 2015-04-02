@@ -11,7 +11,7 @@
 Формат данных на вход для отправки сообщения всем
 
     {
-       "action" : "public_message",
+       "action" : "publicMessage",
        "message":"hello there"
     }
 
@@ -32,7 +32,7 @@ action - определяет тип действия
 Отправка приватного сообщения
 
     {  
-       "action" : "private_message",
+       "action" : "privateMessage",
        "recevierName":"username",
        "message":"private message text"
     }
@@ -51,7 +51,7 @@ action - определяет тип действия
 Запрос на поиск новой игры
 
     {  
-       "action":"find_game"
+       "action":"findGame"
     }
 
 Ответ сервера (только после успешно найденной игры, до этого возможность поиска блокируется, должна быть заглушка на уровне фронтэнда)
